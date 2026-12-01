@@ -49,6 +49,8 @@ Add a `macRelease` block to the app's `package.json`. The app name comes from `p
 - `electron-mac-release package` packages an unsigned app. Add `--sign` to sign and notarise it.
 - `electron-mac-release release "Release notes"` checks that the tree is clean and the version is unreleased, runs `preRelease`, packages, signs, notarises and verifies the app, zips it with `ditto`, writes the update manifest, tags the commit, uploads both files to a draft release and publishes it as the latest. Without notes it prompts for them.
 
+ZIP asset filenames replace spaces in the app name with dots (for example, `M Note` produces `M.Note-darwin-arm64-1.2.3.zip`). The update manifest points to that same filename; the app bundle and display name are unchanged.
+
 The GitHub repository is read from `gh repo view`. The app should read its updates from `https://github.com/<owner>/<repo>/releases/latest/download/update-darwin-<arch>.json`.
 
 ## Environment

@@ -78,3 +78,19 @@ test('buildManifest points at the release ZIP', () => {
   });
   assert.throws(() => buildManifest({ version: '1.0.0-beta.1' }), /stable semver/);
 });
+
+
+test('release ZIP and manifest URL use GitHub-normalised names without renaming the app', () => {
+  const config = loadConfig(project({ ...base, productName: 'M Note App' }));
+  const names = artefactNames(config);
+  assert.equal(names.zip, 'M.Note.App-darwin-arm64-1.2.3.zip');
+  const manifest = buildManifest({
+    ...config,
+    repository: 'me/demo',
+    zipName: names.zip,
+  });
+  assert.equal(manifest.releases[0].updateTo.url,
+    'https://github.com/me/demo/releases/download/v1.2.3/M.Note.App-darwin-arm64-1.2.3.zip');
+  assert.equal(packagerOptions(config).name, 'M Note App');
+  assert.equal(manifest.releases[0].updateTo.name, 'M Note App 1.2.3');
+});
